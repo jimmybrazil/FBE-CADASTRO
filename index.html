@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBE | Crie sua conta</title>
+  <style>
+    :root {
+      --fundo: #2D2D2D;
+      --cartao: #353535;
+      --campo: #404040;
+      --borda: #7A7B80;
+      --verde: #00FFBA;
+      --azul: #1237B9;
+      --amarelo: #FFCC00;
+      --texto: #FFFFFF;
+      --suave: #D6D6D8;
+      --escuro: #2D2D2D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      overflow-x: hidden;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    svg { display: block; }
+    a { color: var(--texto); text-underline-offset: 3px; }
+    a:hover { color: var(--verde); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    .icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Área do formulário, com as figuras geométricas ao fundo */
+    .palco { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 24px; min-height: 100vh; padding: 36px 16px 48px; }
+    .mosaico { position: absolute; height: auto; pointer-events: none; }
+    .mosaico-topo { top: 0; right: 0; width: clamp(130px, 22vw, 300px); }
+    .mosaico-base { left: 0; bottom: 110px; width: min(clamp(150px, 24vw, 330px), (100vw - 620px) / 2 - 16px); }
+    .mosaico-esq { left: 0; top: 56px; width: clamp(80px, 10vw, 160px); }
+    .mosaico-dir { right: 0; bottom: 90px; width: clamp(110px, 14vw, 230px); }
+    header, main { position: relative; z-index: 1; }
+    header a { display: block; }
+    header .logo { width: min(290px, 76vw); height: auto; }
+
+    main { width: 100%; max-width: 620px; padding: 28px 40px 24px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; text-align: center; }
+    h1 { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.85rem; line-height: 1.2; }
+    h1 .icone { width: 32px; height: 32px; }
+    h1 em { font-style: normal; color: var(--verde); }
+    .intro { margin: 8px 0 22px; color: var(--suave); }
+
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    form > * { grid-column: 1 / -1; min-width: 0; }
+    form > .metade { grid-column: span 1; }
+    .campo { position: relative; }
+    .campo > .icone { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    input:not([type="checkbox"]), select { width: 100%; height: 50px; padding: 0 16px 0 52px; font: inherit; color: var(--texto); background: var(--campo); border: 1.5px solid var(--borda); border-radius: 14px; }
+    .senha input { padding-right: 50px !important; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 40px !important; cursor: pointer; }
+    select:invalid { color: #C4C5C9; }
+    option { color: var(--texto); background: var(--campo); }
+    .campo > .chevron { left: auto; right: 14px; width: 18px; height: 18px; }
+    input::placeholder { color: #C4C5C9; }
+    input:not([type="checkbox"]):focus, select:focus { outline: 2px solid var(--verde); border-color: transparent; }
+    .olho { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--texto); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+    .olho .cortado, .olho.visivel .aberto { display: none; }
+    .olho.visivel .cortado { display: block; }
+    .dica { margin-top: -6px; font-size: 0.875rem; text-align: left; color: var(--suave); }
+    .aceite { display: flex; align-items: flex-start; gap: 10px; text-align: left; color: var(--suave); line-height: 1.4; }
+    .aceite input { width: 20px; height: 20px; flex: none; accent-color: var(--verde); }
+    .cadastrar { display: flex; align-items: center; justify-content: center; gap: 14px; height: 52px; font: inherit; font-weight: 700; color: var(--escuro); background: var(--verde); border: 0; border-radius: 14px; cursor: pointer; }
+    .cadastrar:hover { filter: brightness(0.92); }
+    .retorno:empty { display: none; }
+    .ja-tem { margin-top: 18px; }
+    .ja-tem a { font-weight: 700; }
+
+    /* Rodapé, igual ao das outras páginas */
+    footer { padding: 24px 16px; font-size: 0.875rem; text-align: center; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 10px; max-width: 780px; margin: 0 auto; padding-bottom: 16px; border-bottom: 1.5px solid var(--verde); font-weight: 600; }
+    .links > * { display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+    .links > * + * { border-left: 1.5px solid var(--verde); }
+    .links a { text-decoration: none; }
+    .links .logo-mini { width: 62px; height: auto; }
+    .direitos { margin-top: 12px; line-height: 1.6; color: var(--suave); }
+    .direitos span { display: block; }
+
+    @media (max-width: 999px) {
+      .mosaico-esq, .mosaico-dir { display: none; }
+      .mosaico-base { bottom: 24px; width: clamp(150px, 26vw, 250px); }
+      .palco { padding-bottom: 180px; }
+    }
+
+    @media (max-width: 600px) {
+      .palco { padding: 104px 16px 180px; }
+      main { padding: 24px 18px 22px; }
+      h1 { font-size: 1.5rem; gap: 8px; }
+      h1 .icone { width: 26px; height: 26px; }
+      form > .metade { grid-column: 1 / -1; }
+      .links > * { padding: 0 10px; }
+      .links > * + * { border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desenhos usados pelo logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="rastro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#00FFBA" stop-opacity="0"/>
+        <stop offset="1" stop-color="#00FFBA"/>
+      </linearGradient>
+      <linearGradient id="globo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#009CF5"/>
+        <stop offset="1" stop-color="#1237B9"/>
+      </linearGradient>
+      <g id="marca">
+        <rect x="100" y="78" width="402" height="459" fill="url(#rastro)"/>
+        <path fill="#00FFBA" d="M500 78H791V158H600V268H755V348H600V537H500Z"/>
+        <path fill="#00FFBA" fill-rule="evenodd" d="M808 78H1000C1090 78 1143 130 1143 205C1143 250 1122 282 1092 300C1132 317 1155 357 1155 412C1155 490 1095 537 1005 537H808ZM903 158V262H990C1025 262 1047 243 1047 210C1047 178 1025 158 990 158ZM903 342V456H995C1037 456 1061 435 1061 399C1061 364 1037 342 995 342Z"/>
+        <path fill="#00FFBA" d="M1180 78H1455V158H1274V268H1434V348H1274V456H1455V537H1180Z"/>
+        <path fill="#FFCC00" stroke="#FFCC00" stroke-width="16" stroke-linejoin="round" d="M183 310L494 96V520Z"/>
+        <path fill="#2D2D2D" d="M502 193A120 120 0 0 0 502 433Z"/>
+        <circle cx="502" cy="313" r="90" fill="url(#globo)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="palco">
+    <svg class="mosaico mosaico-topo" viewBox="0 0 300 200" aria-hidden="true"><path fill="var(--texto)" d="M200 100H100A100 100 0 0 1 200 0Z"/><rect x="200" y="0" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--azul)" d="M300 100H200A100 100 0 0 0 300 200Z"/><path fill="var(--amarelo)" d="M200 200H100A100 100 0 0 1 200 100Z"/><rect x="135" y="35" width="30" height="30" fill="var(--azul)"/><rect x="40" y="120" width="40" height="40" fill="var(--texto)"/></svg>
+    <svg class="mosaico mosaico-base" viewBox="0 0 400 400" aria-hidden="true"><path fill="var(--texto)" d="M100 100H0A100 100 0 0 1 100 0Z"/><path fill="var(--amarelo)" d="M0 200H100A100 100 0 0 0 0 100Z"/><rect x="130" y="130" width="44" height="44" fill="var(--azul)"/><path fill="var(--azul)" d="M100 200H0A100 100 0 0 0 100 300Z"/><rect x="100" y="200" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--texto)" d="M300 300H200A100 100 0 0 1 300 200Z"/><rect x="0" y="330" width="40" height="40" fill="var(--texto)"/><path fill="var(--azul)" d="M200 300H100A100 100 0 0 0 200 400Z"/><circle cx="250" cy="350" r="25" fill="var(--amarelo)"/><rect x="308" y="308" width="84" height="84" fill="none" stroke="var(--azul)" stroke-width="16"/><rect x="328" y="328" width="44" height="44" fill="var(--azul)"/></svg>
+
+    <svg class="mosaico mosaico-esq" viewBox="0 0 200 300" aria-hidden="true"><path fill="var(--azul)" d="M0 0A100 100 0 0 1 0 200Z"/><rect x="130" y="40" width="34" height="34" fill="var(--amarelo)"/><path fill="var(--texto)" d="M0 200H100A100 100 0 0 1 0 300Z"/><circle cx="145" cy="235" r="20" fill="none" stroke="var(--verde)" stroke-width="10"/></svg>
+    <svg class="mosaico mosaico-dir" viewBox="0 0 300 400" aria-hidden="true"><rect x="208" y="8" width="84" height="84" fill="none" stroke="var(--texto)" stroke-width="16"/><path fill="var(--amarelo)" d="M300 100V200H200A100 100 0 0 1 300 100Z"/><rect x="120" y="150" width="36" height="36" fill="var(--azul)"/><path fill="var(--azul)" d="M200 200H300V300A100 100 0 0 1 200 200Z"/><path fill="var(--texto)" d="M200 300V400H100A100 100 0 0 1 200 300Z"/><rect x="200" y="300" width="100" height="100" fill="var(--amarelo)"/><circle cx="250" cy="350" r="24" fill="var(--azul)"/><rect x="40" y="290" width="28" height="28" fill="var(--verde)"/></svg>
+
+    <header>
+      <a href="index.html" aria-label="FBE, página inicial">
+        <svg class="logo" viewBox="50 75 1466 622" aria-hidden="true">
+          <use href="#marca"/>
+          <rect x="52" y="573" width="1462" height="122" fill="#1237B9"/>
+          <text x="103" y="657" fill="#FFFFFF" font-size="64" font-weight="700" textLength="1362" lengthAdjust="spacingAndGlyphs">FEDERAÇÃO BRASILEIRA DOS ESTUDANTES</text>
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <h1>
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.5 2 5.5 5v2z"/></svg>
+        <span>Crie <em>sua conta</em></span>
+      </h1>
+      <p class="intro">Faça parte da Federação Brasileira dos Estudantes.</p>
+
+      <!-- Ajuste "action" para o endereço do servidor que fará o cadastro. -->
+      <form id="form-cadastro" action="" method="post">
+        <div class="campo">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.5 2 5.5 5v2z"/></svg>
+          <input type="text" name="nome" placeholder="Nome completo" aria-label="Nome completo" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+          <input type="email" name="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email" required>
+        </div>
+        <div class="campo metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/></svg>
+          <input type="text" id="cpf" name="cpf" placeholder="CPF" aria-label="CPF" inputmode="numeric" autocomplete="off" maxlength="14" required>
+        </div>
+        <div class="campo metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5.500a2.500 2.500 0 0 0 5 0V12a9 9 0 1 0-3.500 7.100"/></svg>
+          <input type="text" name="usuario" placeholder="Nome do usuário" aria-label="Nome do usuário" autocomplete="username" required>
+        </div>
+        <div class="campo metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <select name="estado" aria-label="Estado" autocomplete="address-level1" required><option value="" selected disabled>Estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
+          <svg class="icone chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="campo metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V5h9v16M14 10h5v11M8 9h3M8 13h3M8 17h3"/></svg>
+          <input type="text" name="municipio" placeholder="Município" aria-label="Município" autocomplete="address-level2" required>
+        </div>
+        <div class="campo">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6"/></svg>
+          <input type="text" name="instituicao" placeholder="Nome da instituição de ensino" aria-label="Nome da instituição de ensino" autocomplete="organization" required>
+        </div>
+        <div class="campo senha metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15.5v1.5"/></svg>
+          <input type="password" id="senha" name="senha" placeholder="Senha" aria-label="Senha" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="olho" aria-label="Mostrar senha" aria-controls="senha">
+            <svg class="icone aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icone cortado" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+        <div class="campo senha metade">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15.5v1.5"/></svg>
+          <input type="password" id="confirmacao" name="confirmacao" placeholder="Confirmar senha" aria-label="Confirmar senha" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="olho" aria-label="Mostrar senha" aria-controls="confirmacao">
+            <svg class="icone aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icone cortado" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+        <p class="dica">A senha precisa ter pelo menos 8 caracteres.</p>
+        <label class="aceite">
+          <input type="checkbox" name="aceite" required>
+          <!-- Troque "#" pelos endereços das páginas de termos e privacidade. -->
+          <span>Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</span>
+        </label>
+        <button type="submit" class="cadastrar">CRIAR MINHA CONTA <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+        <p class="retorno" id="retorno" role="status"></p>
+      </form>
+      <p class="ja-tem">Já tem uma conta? <a href="login.html">Entrar</a></p>
+    </main>
+  </div>
+
+  <footer>
+    <div class="links">
+      <div><svg class="logo-mini" viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg></div>
+      <div>Federação Brasileira dos Estudantes</div>
+      <!-- Troque "#" pelos endereços das páginas de privacidade e termos. -->
+      <a href="#"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/></svg>Política de Privacidade</a>
+      <a href="#"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 13h7M8.5 17h7"/></svg>Termos de Uso</a>
+    </div>
+    <p class="direitos">
+      <span>© 2027 Federação Brasileira dos Estudantes. Todos os direitos reservados.</span>
+      <span>Desenvolvido por Thiago Freitas.</span>
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.olho').forEach((olho) => {
+      const campo = document.getElementById(olho.getAttribute('aria-controls'));
+      olho.addEventListener('click', () => {
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        olho.classList.toggle('visivel', mostrar);
+        olho.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+      });
+    });
+
+    const senha = document.getElementById('senha');
+    const confirmacao = document.getElementById('confirmacao');
+    const conferir = () => confirmacao.setCustomValidity(
+      confirmacao.value && confirmacao.value !== senha.value ? 'As senhas não são iguais.' : '');
+    senha.addEventListener('input', conferir);
+    confirmacao.addEventListener('input', conferir);
+
+    // CPF: aplica a máscara 000.000.000-00 e confere os dígitos.
+    const cpf = document.getElementById('cpf');
+    const cpfValido = (n) => n.length === 11 && !/^(\d)\1{10}$/.test(n) && [9, 10].every((t) => {
+      let soma = 0;
+      for (let i = 0; i < t; i++) soma += Number(n[i]) * (t + 1 - i);
+      return (soma * 10) % 11 % 10 === Number(n[t]);
+    });
+    cpf.addEventListener('input', () => {
+      const n = cpf.value.replace(/\D/g, '').slice(0, 11);
+      cpf.value = n.replace(/(\d{3})(?=\d)/, '$1.').replace(/(\d{3})(?=\d)/, '$1.').replace(/(\d{3})(?=\d)/, '$1-');
+      cpf.setCustomValidity(n && !cpfValido(n) ? 'CPF inválido.' : '');
+    });
+    // Permite colar o CPF com espaços ou outros separadores sem cortar dígitos.
+    cpf.addEventListener('paste', (e) => {
+      e.preventDefault();
+      cpf.value = e.clipboardData.getData('text').replace(/\D/g, '');
+      cpf.dispatchEvent(new Event('input'));
+    });
+
+    // Enquanto o "action" estiver vazio, avisa que o cadastro não foi enviado.
+    const form = document.getElementById('form-cadastro');
+    form.addEventListener('submit', (e) => {
+      if (form.getAttribute('action')) return;
+      e.preventDefault();
+      document.getElementById('retorno').textContent = 'O cadastro ainda não está configurado. Seus dados não foram enviados.';
+    });
+  </script>
+</body>
+</html>
